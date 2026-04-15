@@ -1,0 +1,101 @@
+openapi: "3.0.0"
+info:
+  title: Customers API
+  version: "1.0"
+paths:
+  /customers:
+    get:
+      operationId: listCustomers
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  required: [id, name, pesel]
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    pesel:
+                      type: string
+              examples:
+                two-customers:
+                  value:
+                    - id: 1
+                      name: "Jan Kowalski"
+                      pesel: "90010112345"
+                    - id: 2
+                      name: "Anna Nowak"
+                      pesel: "85020234567"
+    post:
+      operationId: createCustomer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              required: [name, pesel]
+              properties:
+                name:
+                  type: string
+                pesel:
+                  type: string
+            examples:
+              new-customer:
+                value:
+                  name: "Jan Kowalski"
+                  pesel: "90010112345"
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                required: [id, name, pesel]
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  pesel:
+                    type: string
+              examples:
+                new-customer:
+                  value:
+                    id: 1
+                    name: "Jan Kowalski"
+                    pesel: "90010112345"
+
+  /customers/{id}:
+    get:
+      operationId: getCustomer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+          examples:
+            jan:
+              value: 123
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                required: [id, name, pesel]
+                properties:
+                  id:
+                    type: integer
+                  name:
+                    type: string
+                  pesel:
+                    type: string
+              examples:
+                jan:
+                  value:
+                    id: 123
+                    name: "Jan Kowalski"
+                    pesel: "90010112345"

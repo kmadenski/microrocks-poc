@@ -1,0 +1,6 @@
+.idea/
+.claude/
+excalidraw.log
+__pycache__/
+*.pyc
+.env
